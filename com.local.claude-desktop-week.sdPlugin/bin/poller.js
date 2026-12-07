@@ -1,5 +1,5 @@
 "use strict";
-function createPoller(fetchUsage, now = Date.now) {
+function createPoller(fetchUsage, now = Date.now, timeoutMs = 60000) {
   let accountKey;
   const state = {
     data: undefined,
@@ -10,12 +10,16 @@ function createPoller(fetchUsage, now = Date.now) {
   async function poll() {
     if (state.inFlight || now() < state.nextFetch) return false;
     state.inFlight = true;
+    let timer;
     try {
+      const deadline = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Object.assign(new Error("Poll timed out"), { code: "OFFLINE" })), timeoutMs);
+      });
       const {
         accountKey: incomingKey,
         retryMs,
         ...incoming
-      } = await fetchUsage();
+      } = await Promise.race([fetchUsage(), deadline]);
       if (incomingKey && accountKey !== incomingKey) state.data = undefined;
       accountKey = incomingKey;
       const previous = state.data;
@@ -40,10 +44,11 @@ function createPoller(fetchUsage, now = Date.now) {
       state.nextFetch = now() + Math.max(60000, retryMs || 60000);
     } catch (error) {
       state.error = error.code || "ERROR";
-      if (["OPEN_CODEX", "OPEN_CLAUDE", "MULTIPLE_ORGS"].includes(state.error))
+      if (["OPEN_ANTIGRAVITY", "NO_QUOTA", "OPEN_CODEX", "OPEN_CLAUDE", "MULTIPLE_ORGS"].includes(state.error))
         state.data = undefined;
       state.nextFetch = now() + Math.max(60000, error.retryMs || 60000);
     } finally {
+      clearTimeout(timer);
       state.inFlight = false;
     }
     return true;

@@ -1,6 +1,6 @@
 # Claude & Codex Weekly Usage
 
-**Weekly limits only.** This plugin monitors weekly (7-day) usage limits. It does not track hourly, 5-hour session, daily, or other short-window usage limits. Days and hours on keys count down to the weekly reset.
+Claude and Codex keys show weekly usage and saved resets. Antigravity keys show the lowest remaining model quota and its reset countdown, plus saved resets and their earliest expiry from the running desktop app. Each percentage key toggles between remaining and used.
 
 
 <img src="docs/images/brand-logo.png" width="96" height="96" alt="AI weekly usage logo" />
@@ -86,7 +86,7 @@ Expired, paused, not-yet-started, and exhausted grants do not count. A saved res
 
 Claude uses its encrypted Desktop OAuth cache and macOS Keychain. Codex uses the access token and account ID from its existing local ChatGPT `auth.json` file. API-key-only and Keychain-only Codex credentials are not supported by this reader.
 
-Each provider sends read-only authenticated `GET` requests only to its own service: Anthropic's usage endpoint for Claude, and OpenAI's `chatgpt.com/backend-api/wham/usage` and `rate-limit-reset-credits` endpoints for Codex. Credentials are never shared between providers. The plugin does not write credentials, use refresh tokens, change either login, or send data to a project-owned server.
+Claude and Codex send read-only authenticated `GET` requests only to its own service: Anthropic's usage endpoint for Claude, and OpenAI's `chatgpt.com/backend-api/wham/usage` and `rate-limit-reset-credits` endpoints for Codex. Credentials are never shared between providers. The plugin does not write credentials, use refresh tokens, change either login, or send data to a project-owned server.
 
 A local `status.json` contains usage and polling state only. It is excluded from Git and distribution packages. See [architecture and privacy details](docs/ARCHITECTURE.md).
 

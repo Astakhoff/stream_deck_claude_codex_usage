@@ -14,7 +14,10 @@ const port = arg("-port");
 if (!/^\d+$/.test(port)) process.exit(1);
 const socket = new WebSocket(`ws://127.0.0.1:${port}`);
 const actions = new Map();
+const antigravity = require("./antigravity");
 const providers = {
+  antigravityResets: createPoller(antigravity.fetchResets),
+  antigravity: createPoller(antigravity.fetchUsage),
   claude: createPoller(fetchClaude),
   codex: createPoller(fetchCodex),
 };
@@ -93,7 +96,7 @@ socket.on("message", (bytes) => {
   if (m.event === "willAppear" || m.event === "didReceiveSettings") {
     actions.set(m.context, {
       ...settings(m.payload?.settings),
-      provider: m.action?.includes(".codex-") ? "codex" : "claude",
+      provider: m.action?.endsWith(".antigravity-resets") ? "antigravityResets" : m.action?.match(/\.(antigravity|codex)-/)?.[1] || "claude",
       actionType: m.action?.endsWith("resets")
         ? "resets"
         : m.action?.endsWith("countdown")

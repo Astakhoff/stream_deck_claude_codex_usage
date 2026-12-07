@@ -4,10 +4,10 @@ const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
 const { EventEmitter } = require("node:events");
-test("Stream Deck routes all six actions to the correct provider and shares reads", async () => {
+test("Stream Deck routes all nine actions to the correct provider and shares reads", async () => {
   const sent = [],
     sockets = [],
-    counts = { claude: 0, codex: 0 },
+    counts = { claude: 0, codex: 0, antigravity: 0 },
     timers = [];
   class Socket extends EventEmitter {
     static OPEN = 1;
@@ -35,7 +35,9 @@ test("Stream Deck routes all six actions to the correct provider and shares read
     "utf8",
   );
   const req = (name) =>
-    name === "./transport"
+    name === "./antigravity"
+      ? { fetchUsage: async () => { counts.antigravity++; return makeData(42); }, fetchResets: async () => makeData(75) }
+      : name === "./transport"
       ? { getTransport: () => Socket }
       : name === "node:fs"
         ? { writeFileSync() {} }
@@ -85,6 +87,9 @@ test("Stream Deck routes all six actions to the correct provider and shares read
     ["cx-reset", "codex-resets"],
     ["cl-time", "claude-countdown"],
     ["cx-time", "codex-countdown"],
+    ["ag-reset", "antigravity-resets"],
+    ["ag-time", "antigravity-countdown"],
+    ["ag-percent", "antigravity-quota"],
   ])
     socket.emit(
       "message",
@@ -98,7 +103,7 @@ test("Stream Deck routes all six actions to the correct provider and shares read
       ),
     );
   await new Promise(setImmediate);
-  assert.deepEqual(counts, { claude: 1, codex: 1 });
+  assert.deepEqual(counts, { claude: 1, codex: 1, antigravity: 1 });
   const svg = (context) =>
     Buffer.from(
       sent
@@ -107,6 +112,10 @@ test("Stream Deck routes all six actions to the correct provider and shares read
         .payload.image.split(",")[1],
       "base64",
     ).toString();
+  assert.match(svg("ag-percent"), />42%</);
+  assert.match(svg("ag-percent"), />Week</);
+  assert.match(svg("ag-reset"), />R2</);
+  assert.match(svg("ag-time"), />Week</);
   assert.match(svg("cl-week"), />61%</);
   assert.match(svg("cx-week"), />75%</);
   assert.match(svg("cl-reset"), />none</);
@@ -134,13 +143,13 @@ test("Stream Deck routes all six actions to the correct provider and shares read
   assert.match(svg("cl-week"), />39%</);
   assert.match(svg("cx-week"), />25%</);
   assert.match(svg("cl-time"), />Week</);
-  assert.deepEqual(counts, { claude: 1, codex: 1 });
+  assert.deepEqual(counts, { claude: 1, codex: 1, antigravity: 1 });
   socket.emit(
     "message",
     Buffer.from(JSON.stringify({ event: "keyDown", context: "cx-week" })),
   );
   await new Promise(setImmediate);
-  assert.deepEqual(counts, { claude: 1, codex: 1 });
+  assert.deepEqual(counts, { claude: 1, codex: 1, antigravity: 1 });
   assert.match(svg("cx-week"), />75%</);
   assert.match(svg("cl-week"), />39%</);
   const saved = sent.filter((m) => m.event === "setSettings" && m.context === "cx-week").at(-1).payload;
@@ -162,7 +171,7 @@ test("Stream Deck routes all six actions to the correct provider and shares read
   assert.equal(sent.filter((m) => m.event === "setSettings").length, saves);
   assert.match(svg("cx-reset"), />R2</);
   assert.match(svg("cx-time"), />Week</);
-  assert.deepEqual(counts, { claude: 1, codex: 1 });
+  assert.deepEqual(counts, { claude: 1, codex: 1, antigravity: 1 });
   assert.equal(sent.filter((m) => m.event === "sendToPropertyInspector" && m.context === "cl-week").at(-1).payload.percentMode, "remaining");
 
 });

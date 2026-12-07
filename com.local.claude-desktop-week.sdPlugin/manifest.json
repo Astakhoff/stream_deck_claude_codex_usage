@@ -4,7 +4,7 @@
   "Name": "Claude & Codex Weekly Usage",
   "Version": "1.8.0.0",
   "Author": "Astakhoff",
-  "Description": "Claude and Codex weekly remaining capacity and saved resets using local logins.",
+  "Description": "Monitor Claude and Codex weekly limits, saved resets, and Antigravity model quotas.",
   "Category": "Claude & Codex Weekly Usage",
   "CategoryIcon": "imgs/ai-weekly-category",
   "Icon": "imgs/ai-weekly-plugin",
@@ -66,6 +66,20 @@
       ]
     },
     {
+      "Name": "Antigravity saved resets",
+      "UUID": "com.local.claude-desktop-week.antigravity-resets",
+      "Icon": "imgs/reset-action",
+      "Controllers": ["Keypad"],
+      "Tooltip": "Read-only Antigravity resets monitor using the running Antigravity app.",
+      "PropertyInspectorPath": "ui/resets.html",
+      "States": [
+        {
+          "Image": "imgs/resets-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
       "Name": "Codex saved resets",
       "UUID": "com.local.claude-desktop-week.codex-resets",
       "Icon": "imgs/reset-action",
@@ -103,6 +117,34 @@
       "States": [
         {
           "Image": "imgs/codex-countdown",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Antigravity quota",
+      "UUID": "com.local.claude-desktop-week.antigravity-quota",
+      "Icon": "imgs/weekly-action",
+      "Controllers": ["Keypad"],
+      "Tooltip": "Model quota with Remaining or Used percentage.",
+      "PropertyInspectorPath": "ui/settings.html",
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Antigravity quota countdown",
+      "UUID": "com.local.claude-desktop-week.antigravity-countdown",
+      "Icon": "imgs/weekly-action",
+      "Controllers": ["Keypad"],
+      "Tooltip": "Time until the model quota refreshes.",
+      "PropertyInspectorPath": "ui/countdown.html",
+      "States": [
+        {
+          "Image": "imgs/antigravity-countdown",
           "ShowTitle": false
         }
       ]

@@ -162,6 +162,7 @@
             " · Checked " +
             new Date(data.fetchedAt).toLocaleTimeString("en-US")
           : "Waiting for usage data";
+      if (data?.model) status.textContent += " · " + data.model;
       if (lastError || (data?.fetchedAt && Date.now() - data.fetchedAt > 150000))
         status.textContent += " · Showing last reading; update pending";
       if (lastError) status.textContent += " · " + lastError;
@@ -187,10 +188,13 @@
       uuid = piUUID;
       const a = JSON.parse(actionInfo);
       action = a.action;
+      const antigravity = action.includes(".antigravity-");
       const codex = action.includes(".codex-");
       document.querySelector("h3").textContent =
-        (codex ? "CODEX" : "CLAUDE DESKTOP") + " · WEEK";
-      document.getElementById("provider-description").textContent = codex
+        antigravity ? "ANTIGRAVITY · MODEL QUOTA" : (codex ? "CODEX" : "CLAUDE DESKTOP") + " · WEEK";
+      document.getElementById("provider-description").textContent = antigravity
+        ? "Shows the lowest remaining model quota reported by the running Antigravity app."
+        : codex
         ? "Uses the local Codex ChatGPT login automatically. No manual token is required."
         : "Uses the installed Claude Desktop login automatically. No manual session key is required.";
       config = a.payload?.settings || {};

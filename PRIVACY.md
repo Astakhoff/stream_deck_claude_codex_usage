@@ -14,6 +14,8 @@ Credentials are never sent to the developer or shared between providers. The plu
 
 The plugin sends authenticated, read-only HTTPS GET requests to `api.anthropic.com` for Claude and `chatgpt.com` for Codex. These providers receive normal network information, such as your IP address, and handle requests under their own policies. Stream Deck communicates with the plugin over a local WebSocket connection. The plugin has no developer-operated server, analytics, advertising, or telemetry.
 
+For Antigravity, the plugin reads desktop discovery information from `~/.gemini/antigravity/daemon` and requests model quotas from the desktop service on IPv4 loopback. Its local authentication token stays in memory. The diagnostic snapshot includes the selected model label.
+
 ## Local storage
 
 Access tokens, refresh tokens, Keychain passwords, and account fingerprints are not written to plugin settings or diagnostic files. Display preferences are stored by Stream Deck. A local `status.json` in the installed plugin folder contains sanitized usage percentages, reset times and counts, timestamps, and error codes. This file is overwritten by subsequent updates; it is not an account-history database and is never uploaded automatically. Such activity information may be personal to you, so review it before sharing.

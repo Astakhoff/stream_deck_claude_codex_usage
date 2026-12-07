@@ -79,7 +79,9 @@ function renderResets(data, config = {}, error, now = Date.now()) {
   const main = credits.known ? (has ? `R${credits.count}` : "none") : "—";
   const font = main.length > 3 ? 44 : 63;
   const sub = !credits.known
-      ? error === "OPEN_CODEX"
+      ? error === "OPEN_ANTIGRAVITY"
+        ? "Open Antigravity"
+        : error === "OPEN_CODEX"
         ? "Open Codex"
         : error === "OPEN_CLAUDE"
           ? "Open Claude"

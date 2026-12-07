@@ -61,7 +61,7 @@
   <img id="preview" alt="Weekly countdown preview" />
   <h3>WEEKLY COUNTDOWN</h3>
   <p>
-    Time until the next weekly budget reset, shown as full days and remaining
+    Time until the next budget reset, shown as full days and remaining
     hours on one line. The enlarged bottom line shows the reset weekday and 24-hour clock time in
     your system timezone.
   </p>
@@ -100,11 +100,12 @@
       uuid = id;
       const a = JSON.parse(actionInfo);
       action = a.action;
+      const antigravity = action.includes(".antigravity-");
       const codex = action.includes(".codex-");
       document.querySelector("h3").textContent =
-        (codex ? "CODEX" : "CLAUDE") + " · WEEKLY COUNTDOWN";
+        antigravity ? "ANTIGRAVITY · QUOTA COUNTDOWN" : (codex ? "CODEX" : "CLAUDE") + " · WEEKLY COUNTDOWN";
       document.getElementById("preview").src =
-        "../imgs/" + (codex ? "codex-countdown" : "claude-countdown") + ".svg";
+        "../imgs/" + (antigravity ? "antigravity-countdown" : codex ? "codex-countdown" : "claude-countdown") + ".svg";
       config = a.payload?.settings || {};
       if (config.greenColor)
         document.getElementById("greenColor").value = config.greenColor;
@@ -119,8 +120,9 @@
         const { data, error, image } = m.payload;
         if (image) document.getElementById("preview").src = image;
         let text = data?.resetsAt
-          ? "Weekly reset: " + new Date(data.resetsAt).toLocaleString("en-US")
-          : "Waiting for weekly reset data";
+          ? "Reset: " + new Date(data.resetsAt).toLocaleString("en-US")
+          : "Waiting for reset data";
+        if (data?.model) text += "\n" + data.model;
         if (data?.fetchedAt)
           text +=
             "\nChecked: " +

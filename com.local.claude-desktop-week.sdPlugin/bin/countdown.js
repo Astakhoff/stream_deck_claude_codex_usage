@@ -29,6 +29,8 @@ function renderCountdown(data, config = {}, error, now = Date.now()) {
     : "#55e58c";
   const color = !time ? "#91a1b9" : accent;
   const labels = {
+    OPEN_ANTIGRAVITY: "Open Antigravity",
+    NO_QUOTA: "No quota",
     OPEN_CODEX: "Open Codex",
     OPEN_CLAUDE: "Open Claude",
     KEYCHAIN: "Keychain",

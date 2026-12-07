@@ -110,3 +110,21 @@ test("authentication failure clears retained readings", async () => {
   assert.equal(p.state.data, undefined);
   assert.equal(p.state.error, "OPEN_CODEX");
 });
+
+test("a stalled poll releases the provider and a late result cannot replace the retry", async () => {
+  let t = 0, finishStalled;
+  const poller = createPoller(
+    () => finishStalled ? good() : new Promise(resolve => { finishStalled = resolve; }),
+    () => t,
+    10,
+  );
+  await poller.poll();
+  assert.equal(poller.state.error, "OFFLINE");
+  assert.equal(poller.state.inFlight, false);
+  t = poller.state.nextFetch;
+  await poller.poll();
+  finishStalled({ ...good(), remaining: 1 });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(poller.state.data.remaining, 75);
+  assert.equal(poller.state.error, undefined);
+});
