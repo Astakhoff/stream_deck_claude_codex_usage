@@ -1,7 +1,6 @@
 # Installation guide
 
-This plugin monitors **weekly (7-day) limits only**. Hourly, 5-hour session, daily, and other short-window usage limits are not tracked. The days/hours display is a countdown to the weekly reset.
-
+Claude and Codex keys show weekly limits. Antigravity keys show the model quota and reset time reported by the running desktop app.
 
 ## 1. Install Stream Deck
 
@@ -32,6 +31,10 @@ The plugin uses the existing desktop login. No session key, API key, or separate
 If your Codex installation stores credentials only in the OS credential store, this reader currently displays `Open Codex`; Keychain-only Codex login is not implemented. See OpenAI's [authentication documentation](https://learn.chatgpt.com/docs/auth) for credential-store choices. Do not publish or share `auth.json`.
 
 You can use either provider independently; a missing Claude login does not prevent the Codex keys from working.
+
+### Antigravity
+
+Open Antigravity on your Mac and sign in. In Stream Deck, search for **Antigravity** and add the quota, countdown, or saved resets action. Keep Antigravity running so the keys can refresh.
 
 ## 3. Install the plugin
 

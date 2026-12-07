@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.local.claude-desktop-week",
   "Name": "Claude & Codex Weekly Usage",
-  "Version": "1.8.0.0",
+  "Version": "1.9.0.0",
   "Author": "Astakhoff",
   "Description": "Monitor Claude and Codex weekly limits, saved resets, and Antigravity model quotas.",
   "Category": "Claude & Codex Weekly Usage",

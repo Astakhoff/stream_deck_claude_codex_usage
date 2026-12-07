@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0 — 2026-12-07
+
+- Add Antigravity keys for remaining or used model quota, time until reset, and saved resets with their earliest expiry.
+- Recover automatically when a provider stops responding during a refresh.
+- Update the bundled WebSocket dependency.
+
 ## 1.8.0 — 2026-11-02
 
 - Add an author-qualified Marketplace build with the official Elgato SDK and SDK 3 / Stream Deck 6.9 metadata for DRM compatibility.
